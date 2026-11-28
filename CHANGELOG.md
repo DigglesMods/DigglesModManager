@@ -18,7 +18,13 @@ The section of a version is used as description of its GitHub release (see [DevT
 - The restore file (restore.dm) stores paths relative to the game directory, so a moved or copied game directory can
   still be restored. Restore files of older versions are still supported.
 - The active mods keep their order after a restart. This is the order in which the mods are applied.
-- A warning is written to diggles-mod-manager-errors.log if a text that a mod wants to change is not found.
+- The log file is now diggles-mod-manager.log (written with log4net) instead of diggles-mod-manager-errors.log
+  (the old file can be deleted). It is rotated at 5 MB, only one backup (diggles-mod-manager.1.log) is kept (#54).
+- The log lists each "Let's Mod" with the version and the active mods in their order, and also logs (#54):
+  - a warning if a text that a mod wants to change is not found,
+  - a warning if a game file that a mod wants to change (change_ file) is not found,
+  - an info if a mod replaces a file that was already changed by another mod,
+  - all unexpected errors with their stack trace.
 - The game directory is also found if the mod manager is started from another working directory.
 
 ### Fixed
@@ -26,6 +32,9 @@ The section of a version is used as description of its GitHub release (see [DevT
 - Mod config files in ANSI encoding are read correctly.
 - Directories created by mods are removed when the mods are deactivated.
 - A CHANGELOG.md in the root directory of a mod is not copied into the game directory anymore.
+- An unexpected error during "Let's Mod" is shown and the buttons are enabled again (instead of keeping the mod
+  manager in the modding state).
+- The mod manager does not crash anymore if the config.json of a mod has no description.
 
 ### Included mods
 - RevisedPlanner was added to the release package.

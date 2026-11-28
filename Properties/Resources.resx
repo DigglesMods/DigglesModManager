@@ -147,10 +147,10 @@ Please put the file 'DigglesModManager.exe' in the Diggles-Directory!</value>
 Please put the file 'FILENAME' in the Diggles-Directory!</value>
   </data>
   <data name="ModdingService_ErrorMessage" xml:space="preserve">
-    <value>An error occurred. For details see the file 'diggles-mod-manager-log.log'.</value>
+    <value>An error occurred. For details see the file 'diggles-mod-manager.log'.</value>
   </data>
   <data name="ModdingService_WarningMessage" xml:space="preserve">
-    <value>A warning occurred. For details see the file 'diggles-mod-manager-errors.log'.</value>
+    <value>A warning occurred. For details see the file 'diggles-mod-manager.log'.</value>
   </data>
   <data name="ModdingSuccessful" xml:space="preserve">
     <value>Modding was successful</value>

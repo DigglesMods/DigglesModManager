@@ -26,6 +26,12 @@ namespace DigglesModManager.Service
         /// </summary>
         public const string DirectoryType = "dir";
 
+        /// <summary>
+        /// Game files changed or added during the current "Let's Mod" (full path → mod directory name).
+        /// Used to log, if a mod replaces a file that was already changed by another mod.
+        /// </summary>
+        private readonly Dictionary<string, string> _changedFiles = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
         public void ReadModsFromFiles(List<Mod> activeMods, IProgressReporter progressBarManipulator)
         {
             progressBarManipulator.Increment();
@@ -71,7 +77,7 @@ namespace DigglesModManager.Service
             }
             catch (Exception ex)
             {
-                Log.Error($"Could not read {appSettingsFilePath}: {ex}");
+                Log.Error($"Could not read {appSettingsFilePath}", ex);
                 return null;
             }
         }
@@ -184,8 +190,13 @@ namespace DigglesModManager.Service
                 if (mode == "replace") //replacement mode
                 {
                     //copy file to game folder
-                    Console.WriteLine($"Copy file: {modFile.FullName} --> {gameDirectory.FullName}\\{filename}");
-                    newModFile = modFile.CopyTo($"{gameDirectory.FullName}\\{filename}", true);
+                    var targetPath = $"{gameDirectory.FullName}\\{filename}";
+                    if (_changedFiles.TryGetValue(targetPath, out var otherMod) && otherMod != mod.ModDirectoryName)
+                    {
+                        Log.Info($"{mod.ModDirectoryName}: \"{targetPath}\" replaces the file that was already changed by the mod \"{otherMod}\" (its changes are lost)");
+                    }
+                    Console.WriteLine($"Copy file: {modFile.FullName} --> {targetPath}");
+                    newModFile = modFile.CopyTo(targetPath, true);
 
                     //replace variables (only rewrite the file if something changed to keep e.g. binary files untouched)
                     if (mod.Config.SettingsVariables.Count > 0)
@@ -503,6 +514,16 @@ namespace DigglesModManager.Service
 
                     File.WriteAllText(newModFile.FullName, origFileContent, GameEncoding.Ansi);
                 }
+                else if (mode == "change")
+                {
+                    //Only a log entry and no warning state: some files only exist in other game versions or languages.
+                    Log.Warning($"{mod.ModDirectoryName}: Game file to be changed not found: \"{gameDirectory.FullName}\\{filename}\" (nothing was changed by \"{modFile.FullName}\")");
+                }
+
+                if (newModFile != null)
+                {
+                    _changedFiles[newModFile.FullName] = mod.ModDirectoryName;
+                }
 
                 //remember
                 if (newModFile != null && !copyExists)
@@ -624,6 +645,7 @@ namespace DigglesModManager.Service
         public List<string> Restore()
         {
             var errors = new List<string>();
+            _changedFiles.Clear();
             var restoreFilePath = $"{Paths.ExePath}\\{Paths.RestoreFileName}";
             if (!File.Exists(restoreFilePath))
             {
@@ -651,7 +673,7 @@ namespace DigglesModManager.Service
                     }
                     catch (Exception ex)
                     {
-                        Log.Error($"Restore of \"{filename}\" failed: {ex}");
+                        Log.Error($"Restore of \"{filename}\" failed", ex);
                         errors.Add($"Error occurred: {ex}");
                     }
                 }

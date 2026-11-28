@@ -303,7 +303,7 @@ namespace DigglesModManager.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die An error occurred. For details see the file &apos;diggles-mod-manager-log.log&apos;. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die An error occurred. For details see the file &apos;diggles-mod-manager.log&apos;. ähnelt.
         /// </summary>
         internal static string ModdingService_ErrorMessage {
             get {
@@ -312,7 +312,7 @@ namespace DigglesModManager.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die A warning occurred. For details see the file &apos;diggles-mod-manager-errors.log&apos;. ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die A warning occurred. For details see the file &apos;diggles-mod-manager.log&apos;. ähnelt.
         /// </summary>
         internal static string ModdingService_WarningMessage {
             get {

@@ -56,6 +56,7 @@ namespace DigglesModManager
 
             // check, if the exe is in the correct directory
             var correctDirectory = Paths.DetectGameDirectory();
+            Log.Configure();
 
             _moddingService = new ModdingService();
             _progressBarManipulator = new ProgressBarManipulator(this, modProgressStatusBar);
@@ -556,52 +557,74 @@ namespace DigglesModManager
             }
             Task.Factory.StartNew(() =>
             {
-                SetMessage(Resources.PleaseWait, Color.Black);
-                //reset progress bar to new file count
-                _progressBarManipulator.Reset(fileCount + 3);
-                _progressBarManipulator.Increment();
-
-                var restoreErrors = _moddingService.Restore();
-                _progressBarManipulator.Increment();
-                if (restoreErrors.Count > 0)
+                try
                 {
-                    Invoke(() => Helpers.ShowErrorMessage(string.Join("\n\n", restoreErrors)));
+                    LetsMod(activeMods, fileCount);
                 }
-
-                var warning = false;
-                var error = false;
-                foreach (var mod in activeMods)
+                catch (Exception ex)
                 {
-                    var returnValue = _moddingService.LetsMod(mod, mod.ModDirectoryInfo, new DirectoryInfo(Paths.ExePath), activeMods, _progressBarManipulator);
-                    warning = warning || returnValue == ModdingService.WARNING_CODE;
-                    error = error || returnValue == ModdingService.ERROR_CODE;
-                    //cancel when error occured
-                    if (error)
-                    {
-                        break;
-                    }
+                    Log.Error("Let's Mod failed", ex);
+                    SetMessage(Resources.Error, Color.Red);
+                    Invoke(() => Helpers.ShowErrorMessage($"{Resources.ModdingService_ErrorMessage}\n\n{ex.Message}"));
                 }
+                finally
+                {
+                    // set user interface into normal state (enable buttons etc)
+                    setUIToModdingState(false);
+                }
+            });
+        }
 
-                _moddingService.SaveActiveMods(_language, activeMods);
-                _progressBarManipulator.Finish();
+        private void LetsMod(List<Mod> activeMods, int fileCount)
+        {
+            SetMessage(Resources.PleaseWait, Color.Black);
+            //reset progress bar to new file count
+            _progressBarManipulator.Reset(fileCount + 3);
+            _progressBarManipulator.Increment();
 
+            Log.Info($"Let's Mod (DigglesModManager {typeof(FormMain).Assembly.GetName().Version}, game directory \"{Paths.ExePath}\")");
+            Log.Info($"Active mods in this order: {(activeMods.Count > 0 ? string.Join(", ", activeMods.Select(m => $"{m.ModDirectoryName} {m.Config?.Version}")) : "none")}");
+
+            var restoreErrors = _moddingService.Restore();
+            _progressBarManipulator.Increment();
+            if (restoreErrors.Count > 0)
+            {
+                Invoke(() => Helpers.ShowErrorMessage(string.Join("\n\n", restoreErrors)));
+            }
+
+            var warning = false;
+            var error = false;
+            foreach (var mod in activeMods)
+            {
+                Log.Info($"Applying mod {mod.ModDirectoryName}");
+                var returnValue = _moddingService.LetsMod(mod, mod.ModDirectoryInfo, new DirectoryInfo(Paths.ExePath), activeMods, _progressBarManipulator);
+                warning = warning || returnValue == ModdingService.WARNING_CODE;
+                error = error || returnValue == ModdingService.ERROR_CODE;
+                //cancel when error occured
                 if (error)
                 {
-                    SetMessage(Resources.Error, Color.Red);
-                    Helpers.ShowMessage(Resources.ModdingService_ErrorMessage, Resources.Error);
+                    break;
                 }
-                else if (warning)
-                {
-                    SetMessage(Resources.Warning, Color.Orange);
-                    Helpers.ShowMessage(Resources.ModdingService_WarningMessage, Resources.Warning);
-                }
-                else
-                {
-                    SetMessage(Resources.ModdingSuccessful, Color.Green);
-                }
-                // set user interface into normal state (enable buttons etc)
-                setUIToModdingState(false);
-            });
+            }
+
+            _moddingService.SaveActiveMods(_language, activeMods);
+            _progressBarManipulator.Finish();
+            Log.Info($"Let's Mod finished{(error ? " with errors" : warning ? " with warnings" : "")}");
+
+            if (error)
+            {
+                SetMessage(Resources.Error, Color.Red);
+                Helpers.ShowMessage(Resources.ModdingService_ErrorMessage, Resources.Error);
+            }
+            else if (warning)
+            {
+                SetMessage(Resources.Warning, Color.Orange);
+                Helpers.ShowMessage(Resources.ModdingService_WarningMessage, Resources.Warning);
+            }
+            else
+            {
+                SetMessage(Resources.ModdingSuccessful, Color.Green);
+            }
         }
 
         private void letsModToolStripMenuItem_Click(object sender, EventArgs e)
