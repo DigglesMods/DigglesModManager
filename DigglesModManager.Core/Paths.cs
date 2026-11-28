@@ -36,7 +36,7 @@ namespace DigglesModManager
         public static string ModConfigName = "config.json";
 
         //log
-        public static string ErrorLogFileName = "diggles-mod-manager-errors.log";
+        public static string LogFileName = "diggles-mod-manager.log";
 
         /// <summary>
         /// Checks if the given directory contains the game executable.

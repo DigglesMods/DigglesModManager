@@ -167,9 +167,9 @@ namespace DigglesModManager
         public string GetToolTipText(string language)
         {
             var text = ToolTipText;
-            if (!string.IsNullOrWhiteSpace(Config.Description.getString(language)))
+            if (!string.IsNullOrWhiteSpace(Config.Description?.getString(language)))
             {
-                text = Config.Description.getString(language);
+                text = Config.Description?.getString(language);
             }
             var messages = GetMessagesString(language);
             if (!string.IsNullOrWhiteSpace(messages))
@@ -184,10 +184,10 @@ namespace DigglesModManager
         public string GetDescription(string language)
         {
             var text = GetName(language);
-            if (!string.IsNullOrWhiteSpace(Config.Description.getString(language)))
+            if (!string.IsNullOrWhiteSpace(Config.Description?.getString(language)))
             {
                 text += "\n\n";
-                text += Config.Description.getString(language);
+                text += Config.Description?.getString(language);
             }
             var messages = GetMessagesString(language);
             if (!string.IsNullOrWhiteSpace(messages))
