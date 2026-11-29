@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 The section of a version is used as description of its GitHub release (see [DevTools/README.md](DevTools/README.md)).
 
-## [v1.4.0] - unreleased
+## [v1.4.0] - 2026-11-29
 ### Added
 - Mods can declare dependencies on other mods in their config.json: required mods are activated automatically and are
   always applied first (#41).
