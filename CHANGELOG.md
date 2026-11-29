@@ -14,6 +14,8 @@ The section of a version is used as description of its GitHub release (see [DevT
 ### Changed
 - Updated to .NET 10. The DigglesModManager.exe is self-contained: no .NET runtime has to be installed, and the
   Newtonsoft.Json.dll is not needed anymore (it can be deleted when updating).
+- Windows 10 (version 1607 or newer) or Windows 11 is required now. On older Windows versions (XP, Vista, 7, 8.1),
+  version 1.3.1 can still be used.
 - The arrow buttons use images instead of special characters, which were missing under Wine (#48).
 - The restore file (restore.dm) stores paths relative to the game directory, so a moved or copied game directory can
   still be restored. Restore files of older versions are still supported.

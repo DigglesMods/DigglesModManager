@@ -13,6 +13,8 @@ You want to create a mod? Here some documentation: https://github.com/DigglesMod
 3. Start the game as usual.
 
 The `DigglesModManager.exe` of the release is self-contained: no .NET runtime has to be installed.
+It requires Windows 10 (version 1607 or newer) or Windows 11. On older Windows versions (XP, Vista, 7, 8.1), use
+[version 1.3.1](https://github.com/DigglesMods/DigglesModManager/releases/tag/v1.3.1) (without the newer mod versions).
 If the game is installed in `C:\Program Files`, the mod manager has to be started as administrator.
 
 ## Usage on Linux (Wine, Lutris, Steam/Proton)
