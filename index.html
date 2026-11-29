@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="chrome=1">
     <title>Mod Manager for Diggles a.k.a Wiggles</title>
 
-    <link rel='shortcut icon' href='/images/favicon.ico'/>
+    <link rel='shortcut icon' href='images/favicon.ico'/>
     <link rel="stylesheet" href="stylesheets/styles.css">
     <link rel="stylesheet" href="stylesheets/github-light.css">
     <meta name="viewport" content="width=device-width">
@@ -23,8 +23,8 @@
 
         <ul>
             <li>
-                <a href="https://github.com/DigglesMods/DigglesModManager/releases/download/v1.3.1/DigglesModManager-1.3.1.zip">Download
-                    - 1.3.1<strong>DigglesModManager</strong></a></li>
+                <a href="https://github.com/DigglesMods/DigglesModManager/releases/download/v1.4.0/DigglesModManager-1.4.0.zip">Download
+                    - 1.4.0<strong>DigglesModManager</strong></a></li>
             <li><a href="https://github.com/DigglesMods/DigglesModManager/releases">View On <strong>GitHub</strong></a></li>
         </ul>
 		
@@ -51,7 +51,28 @@
         <p>You can find help in the <a href="https://github.com/DigglesMods/DigglesModManager/wiki">GitHub Wiki</a>.</p>
         <p>There is another <a href="https://github.com/DigglesMods/DigglesModManager/wiki/Ideen">Wiki page</a> with several ideas
             and improvements.</p>
-		<p>You can find an <a href="https://github.com/DigglesMods/DigglesModManager/releases/tag/v1.3.1">install guide</a> on the GitHub release page.</p>
+        <p>All mods listed below are included in the download.</p>
+
+        <h2>Installation</h2>
+        <ol>
+            <li>Extract the zip into the game directory (where <code>Diggles.exe</code> or <code>Wiggles.exe</code> is located).</li>
+            <li>Start <code>DigglesModManager.exe</code>, choose your mods and click "Let's Mod".</li>
+            <li>Start the game as usual.</li>
+        </ol>
+        <p>No .NET runtime has to be installed. If the game is installed in <code>C:\Program Files</code>, start the mod manager as administrator.
+            More details are in the <a href="https://github.com/DigglesMods/DigglesModManager#installation-windows">README</a>.</p>
+        <p><b>Linux:</b> the mod manager also runs with Wine, Lutris or Steam/Proton, see
+            <a href="https://github.com/DigglesMods/DigglesModManager#usage-on-linux-wine-lutris-steamproton">Usage on Linux</a>.
+            Feedback is very welcome in <a href="https://github.com/DigglesMods/DigglesModManager/issues/48">issue #48</a>.</p>
+
+        <h2>What's new in 1.4.0</h2>
+        <ul>
+            <li>Mods can require other mods (they are activated automatically and applied first) and warn about incompatible mods.</li>
+            <li>New mod RevisedPlanner (by Saibantes) and many new fixes in BugFix (v1.6.1).</li>
+            <li>Updated to .NET 10, no runtime installation needed; better logging (<code>diggles-mod-manager.log</code>).</li>
+            <li>A moved or copied game directory can still be restored; the order of the active mods is kept.</li>
+        </ul>
+        <p>All changes: <a href="https://github.com/DigglesMods/DigglesModManager/releases/tag/v1.4.0">release notes of 1.4.0</a>.</p>
 
         <h2>Currently available mods:</h2>
         <ul>
@@ -68,12 +89,13 @@
             <li><a href="https://github.com/DigglesMods/PowerPotion/wiki">PowerPotion</a> (*)</li>
             <li><a href="https://github.com/DigglesMods/ProductionStatistics/wiki">ProductionStatistics</a></li>
             <li><a href="https://github.com/DigglesMods/RareResources/wiki">RareResources</a> (*)</li>
+            <li><a href="https://github.com/DigglesMods/RevisedPlanner#readme">RevisedPlanner</a> (by Saibantes, requires BugFix)</li>
             <li><a href="https://github.com/DigglesMods/Recycling/releases">Recycling</a></li>
             <li><a href="https://github.com/DigglesMods/Rimless/wiki">Rimless</a></li>
             <li><a href="https://github.com/DigglesMods/StoneDoor/wiki">StoneDoor</a> (*)</li>
             <li><a href="https://github.com/DigglesMods/SwitcherGeneratorDungeon/wiki">SwitcherGeneratorDungeon</a></li>
         </ul>
-        <h2>Download other Mods seperately:</h2>
+        <h2>Download other mods separately:</h2>
         <ul>
             <li><a href="https://github.com/DigglesMods/DigglesHDmod/releases">DigglesHDmod</a> (by ZarfaZ)</li>
         </ul>
