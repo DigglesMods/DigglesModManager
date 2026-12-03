@@ -121,7 +121,7 @@ namespace DigglesModManager.Service
                 condition => condition.IsTrue(mod, activeMods));
             if (patches.Count > 0)
             {
-                binaryPatches = _binaryPatches.Prepare(mod.ModDirectoryName, patches, Paths.ExePath);
+                binaryPatches = _binaryPatches.Prepare(mod.ModDirectoryName, patches, Paths.ExePath, mod.ModDirectoryInfo.FullName);
                 if (binaryPatches == null)
                 {
                     return ERROR_CODE;
@@ -172,6 +172,14 @@ namespace DigglesModManager.Service
                         progressBarManipulator.Increment();
                         continue;
                     }
+                }
+
+                //files used by "replaceFile" of binary patches are no game files
+                if (BinaryPatchService.IsReplaceFile(mod.Config.BinaryPatches ?? new List<ModBinaryPatch>(),
+                    Path.GetRelativePath(mod.ModDirectoryInfo.FullName, modFile.FullName)))
+                {
+                    progressBarManipulator.Increment();
+                    continue;
                 }
 
                 if (filename.StartsWith(ChangeFilePrefix))

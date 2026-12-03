@@ -34,6 +34,7 @@ namespace DigglesModManager.Service
         public sealed class PreparedPatches
         {
             public string ModName { get; set; }
+            public string ModDirectory { get; set; }
             public List<PreparedFile> Files { get; } = new List<PreparedFile>();
         }
 
@@ -81,7 +82,8 @@ namespace DigglesModManager.Service
         /// Checks all patches of a mod in memory and logs errors. Changes nothing.
         /// </summary>
         /// <returns>null if a patch cannot be applied</returns>
-        public PreparedPatches Prepare(string modName, IReadOnlyList<ModBinaryPatch> patches, string gameDirectory)
+        /// <param name="modDirectory">Directory of the mod, where the files for "replaceFile" are.</param>
+        public PreparedPatches Prepare(string modName, IReadOnlyList<ModBinaryPatch> patches, string gameDirectory, string modDirectory = null)
         {
             var validationError = BinaryPatcher.Validate(modName, patches);
             if (validationError != null)
@@ -90,7 +92,7 @@ namespace DigglesModManager.Service
                 return null;
             }
 
-            var prepared = new PreparedPatches { ModName = modName };
+            var prepared = new PreparedPatches { ModName = modName, ModDirectory = modDirectory };
             var contents = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
             foreach (var patch in patches)
             {
@@ -117,7 +119,7 @@ namespace DigglesModManager.Service
                         prepared.Files.Add(file);
                     }
 
-                    var result = BinaryPatcher.Apply(file.Data, file.DisplayName, modName, new[] { patch }, PreviousEdits(target, file));
+                    var result = BinaryPatcher.Apply(file.Data, file.DisplayName, modName, new[] { patch }, PreviousEdits(target, file), path => ReadModFile(modDirectory, path));
                     if (!result.IsSuccess)
                     {
                         Log.Error(result.Error);
@@ -156,7 +158,8 @@ namespace DigglesModManager.Service
                 if (BinaryPatcher.Sha256(current) != file.ShaBefore)
                 {
                     // changed after the check (e.g. the mod brings the file itself): patch the new content
-                    var result = BinaryPatcher.Apply(current, file.DisplayName, prepared.ModName, file.Patches, PreviousEdits(file.FullPath, null));
+                    var result = BinaryPatcher.Apply(current, file.DisplayName, prepared.ModName, file.Patches, PreviousEdits(file.FullPath, null),
+                        path => ReadModFile(prepared.ModDirectory, path));
                     if (!result.IsSuccess)
                     {
                         Log.Error(result.Error);
@@ -307,26 +310,77 @@ namespace DigglesModManager.Service
                 return executables;
             }
 
-            var segments = patch.File.Split(new[] { '/', '\\' }, StringSplitOptions.RemoveEmptyEntries).Where(s => s != ".").ToList();
-            if (segments.Count == 0 || Path.IsPathRooted(patch.File) || patch.File.StartsWith("/") || patch.File.StartsWith("\\")
-                || segments.Any(s => s == ".." || s.Contains(':')))
+            var path = ResolveRelativeFile(gameDirectory, patch.File, out var outside);
+            if (outside)
             {
                 error = $"{prefix}: the file \"{patch.File}\" is not a path inside of the game directory";
                 return null;
             }
-
-            var directory = gameDirectory;
-            for (var i = 0; i < segments.Count - 1 && directory != null; i++)
-            {
-                directory = Paths.FindDirectory(directory, segments[i]);
-            }
-            var path = directory == null ? null : Paths.FindFile(directory, segments[segments.Count - 1]);
             if (path == null)
             {
                 error = $"{prefix}: the file \"{patch.File}\" does not exist in \"{gameDirectory}\"";
                 return null;
             }
             return new List<string> { path };
+        }
+
+        /// <summary>
+        /// The parts of a relative path, or null if it is empty, rooted or leaves its directory ("..", ":").
+        /// </summary>
+        public static List<string> SplitRelativePath(string relativePath)
+        {
+            var segments = relativePath.Split(new[] { '/', '\\' }, StringSplitOptions.RemoveEmptyEntries).Where(s => s != ".").ToList();
+            if (segments.Count == 0 || Path.IsPathRooted(relativePath) || relativePath.StartsWith("/") || relativePath.StartsWith("\\")
+                || segments.Any(s => s == ".." || s.Contains(':')))
+            {
+                return null;
+            }
+            return segments;
+        }
+
+        /// <summary>
+        /// Finds a file by a relative path ignoring the case of the names.
+        /// </summary>
+        /// <param name="outside">true if the path is not inside of the directory</param>
+        /// <returns>The full path, or null if the file does not exist.</returns>
+        private static string ResolveRelativeFile(string baseDirectory, string relativePath, out bool outside)
+        {
+            var segments = SplitRelativePath(relativePath);
+            outside = segments == null;
+            if (outside)
+            {
+                return null;
+            }
+            var directory = baseDirectory;
+            for (var i = 0; i < segments.Count - 1 && directory != null; i++)
+            {
+                directory = Paths.FindDirectory(directory, segments[i]);
+            }
+            return directory == null ? null : Paths.FindFile(directory, segments[segments.Count - 1]);
+        }
+
+        private static byte[] ReadModFile(string modDirectory, string relativePath)
+        {
+            var path = modDirectory == null ? null : ResolveRelativeFile(modDirectory, relativePath, out _);
+            return path == null ? null : File.ReadAllBytes(path);
+        }
+
+        /// <summary>
+        /// Lower case path with "/" as separator, to compare paths of "replaceFile" with files of the mod.
+        /// </summary>
+        public static string NormalizeModPath(string relativePath)
+        {
+            return string.Join("/", relativePath.Split(new[] { '/', '\\' }, StringSplitOptions.RemoveEmptyEntries).Where(s => s != ".")).ToLowerInvariant();
+        }
+
+        /// <summary>
+        /// True if the file of the mod is used by "replaceFile" (such a file is no game file and must not be copied).
+        /// </summary>
+        public static bool IsReplaceFile(IEnumerable<ModBinaryPatch> patches, string relativePathInMod)
+        {
+            var normalized = NormalizeModPath(relativePathInMod);
+            return patches.Where(p => p?.Edits != null).SelectMany(p => p.Edits)
+                .Any(e => !string.IsNullOrWhiteSpace(e?.ReplaceFile) && NormalizeModPath(e.ReplaceFile) == normalized);
         }
     }
 }

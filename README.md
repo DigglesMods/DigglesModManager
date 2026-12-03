@@ -5,6 +5,7 @@
 This tool helps you to mod the game "Diggles - The Myth of Fenris" (ger: Wiggles).
 
 You want to create a mod? Here some documentation: https://github.com/DigglesMods/DigglesModManager/wiki/Mod-Developing
+(changing the game executable: [Binary patches](https://github.com/DigglesMods/DigglesModManager/wiki/Binary-Patches))
 
 ## Installation (Windows)
 1. Extract the release zip into the game directory (where `Diggles.exe` or `Wiggles.exe` is located), so that
@@ -29,6 +30,18 @@ Wine prefix as the game.
      to `DigglesModManager.exe`, start it, apply the mods and change the target back.
    - **Plain Wine:** `cd` into the game directory and run `wine DigglesModManager.exe`.
 3. Start the game as usual.
+
+## Mods that change the game executable
+Some mods change `Diggles.exe`/`Wiggles.exe` itself (binary patches, since version 1.5). What you should know:
+- Use the mod manager of at least that version. Older versions ignore these changes without a message, so the mod
+  only works partly.
+- Close the game before you click "Let's Mod". A running game locks its executable.
+- The changes are undone by the next "Let's Mod" without the mod. `Diggles.exe_copy` (the backup) and
+  `restore-patches.json` in the game directory belong to this, do not delete them while the mod is active.
+- If a mod does not fit to your game version, "Let's Mod" stops with an error and the executable stays as it is.
+  Nothing is guessed or forced.
+- After a game update or Steam "Verify integrity of game files" just click "Let's Mod" again.
+- The patched executable is only created on your computer. Virus scanners may check it again, as for any changed file.
 
 ## Mod dependencies (for mod developers)
 Since version 1.4 a mod can declare other mods it depends on in its `config.json`. The id is the directory name of
@@ -87,6 +100,12 @@ Only the description of the change is distributed, never a changed exe:
   relative to the game directory. Paths outside of it are rejected.
 - **edits**: all edits of a patch are applied or none. `find` is hex bytes, `??` matches any byte. `replace` has to be
   as long as `find`, `??` keeps the byte. `count` is how often `find` has to occur (default 1), all matches are changed.
+- Instead of `replace`, an edit can have **replaceFile**: a file of the mod (path relative to the mod directory) whose bytes
+  are written where `find` matches, e.g. for a larger block of code. The file may be longer than `find` and is not copied
+  into the game directory.
+- To make `find` more specific, an edit can limit the search: **section** (e.g. `".text"`) and/or **anchor**, the code around
+  the reference to a string of the exe: `{ "string": "ground/Msk_%c%c%c%c01.tga", "before": 0, "after": 1024 }`. The string has
+  to occur once and the code has to reference it once (otherwise choose with `"reference": 2`).
 - **condition** (optional): like the condition of a directory (`variable` or `mod`). The patch is skipped if it is false,
   e.g. so it is only applied together with the textures it needs: `{ "type": "variable", "id": "GROUND_TEXTURES", "value": true }`.
 
@@ -100,6 +119,10 @@ A file that is the original again (Steam "Verify integrity") or a new version (g
 copied over a new one. Older versions of the mod manager ignore `binaryPatches`.
 
 Nothing checks whether other mod files (e.g. textures) fit to a patch. That is up to the mod author.
+Mention the mod manager version needed (see the changelog) in the description of your mod, because older versions ignore
+the patches silently.
+
+How to find the bytes to change (disassembler, `anchor`, code caves, checklist): [wiki page Binary patches](https://github.com/DigglesMods/DigglesModManager/wiki/Binary-Patches).
 
 ## Building
 The mod manager is a Windows Forms application for .NET 10. The patch logic is located in the project
