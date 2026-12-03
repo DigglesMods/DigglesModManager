@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
@@ -30,6 +31,7 @@ namespace DigglesModManager
 
         //.dm
         public static string RestoreFileName = "restore.dm";
+        public static string PatchRestoreFileName = "restore-patches.json";
 
         //JSON
         public static string AppSettingsName = "diggles-mod-manager.json";
@@ -44,6 +46,54 @@ namespace DigglesModManager
         public static bool IsGameDirectory(string directory)
         {
             return DigglesExecutableNames.Any(exe => File.Exists(Path.Combine(directory, exe)));
+        }
+
+        /// <summary>
+        /// Full paths of the game executables (Diggles.exe, Wiggles.exe) that exist in the directory.
+        /// </summary>
+        public static List<string> FindGameExecutables(string directory)
+        {
+            var executables = new List<string>();
+            foreach (var name in DigglesExecutableNames)
+            {
+                var path = FindFile(directory, name);
+                if (path != null)
+                {
+                    executables.Add(path);
+                }
+            }
+            return executables;
+        }
+
+        /// <summary>
+        /// Finds a file ignoring the case of the name (an exact match is preferred). Null if it does not exist.
+        /// </summary>
+        public static string FindFile(string directory, string name)
+        {
+            return FindEntry(directory, name, false);
+        }
+
+        /// <summary>
+        /// Finds a subdirectory ignoring the case of the name. Null if it does not exist.
+        /// </summary>
+        public static string FindDirectory(string directory, string name)
+        {
+            return FindEntry(directory, name, true);
+        }
+
+        private static string FindEntry(string directory, string name, bool isDirectory)
+        {
+            if (!Directory.Exists(directory))
+            {
+                return null;
+            }
+            var exact = Path.Combine(directory, name);
+            if (isDirectory ? Directory.Exists(exact) : File.Exists(exact))
+            {
+                return exact;
+            }
+            var entries = isDirectory ? Directory.EnumerateDirectories(directory) : Directory.EnumerateFiles(directory);
+            return entries.FirstOrDefault(entry => string.Equals(Path.GetFileName(entry), name, StringComparison.OrdinalIgnoreCase));
         }
 
         /// <summary>

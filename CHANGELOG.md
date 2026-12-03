@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 The section of a version is used as description of its GitHub release (see [DevTools/README.md](DevTools/README.md)).
 
+## [Unreleased]
+### Added
+- Mods can change bytes in game files, mainly in Diggles.exe/Wiggles.exe, with `binaryPatches` in their config.json (#42).
+  The changes are undone by the next "Let's Mod". See the README.
+
 ## [v1.4.0] - 2026-11-29
 ### Added
 - Mods can declare dependencies on other mods in their config.json: required mods are activated automatically and are

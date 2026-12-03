@@ -65,6 +65,40 @@ A mod can also declare mods it is not (fully) compatible with. It is enough if o
 
 The optional `reason` is shown to the user. Older versions of the mod manager ignore the field.
 
+## Binary patches (for mod developers)
+A mod can change bytes in game files, mainly in `Diggles.exe`/`Wiggles.exe`, with `binaryPatches` in its `config.json`.
+Only the description of the change is distributed, never a changed exe:
+
+```json
+"binaryPatches": [
+    {
+        "id": "mask-blend-256",
+        "file": "$gameExe",
+        "description": { "en": "Ground mask blend loop: 64x64 -> 256x256" },
+        "edits": [
+            { "find": "C7 45 DC 00 10 00 00", "replace": "?? ?? ?? 00 00 01 00", "count": 1 }
+        ]
+    }
+]
+```
+
+- **id**: unique within the mod, used in the log and in error messages.
+- **file**: `$gameExe` (every existing `Diggles.exe`/`Wiggles.exe`, each one is checked and patched separately) or a path
+  relative to the game directory. Paths outside of it are rejected.
+- **edits**: all edits of a patch are applied or none. `find` is hex bytes, `??` matches any byte. `replace` has to be
+  as long as `find`, `??` keeps the byte. `count` is how often `find` has to occur (default 1), all matches are changed.
+
+"Let's Mod" stops with an error (naming mod, patch id, file and SHA-256) if `find` does not occur `count` times (e.g. in
+another game version or an already patched file), the hex is invalid, the file is missing or locked (game running), or the
+patch writes bytes that a mod above it already wrote. The patches of a mod are checked before its files are copied.
+
+The first patch of a file creates a backup copy (`_copy`) and an entry in `restore.dm`, and `restore-patches.json` stores
+the changed bytes and the SHA-256 before and after. If the copy is missing, the original is rebuilt from the changed bytes.
+A file that is the original again (Steam "Verify integrity") or a new version (game update) is kept. An old file is never
+copied over a new one. Older versions of the mod manager ignore `binaryPatches`.
+
+Nothing checks whether other mod files (e.g. textures) fit to a patch. That is up to the mod author.
+
 ## Building
 The mod manager is a Windows Forms application for .NET 10. The patch logic is located in the project
 `DigglesModManager.Core` (without any UI dependency).

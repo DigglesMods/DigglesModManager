@@ -20,6 +20,9 @@
     <Compile Remove="DigglesModManager.Core\**" />
     <EmbeddedResource Remove="DigglesModManager.Core\**" />
     <None Remove="DigglesModManager.Core\**" />
+    <Compile Remove="DigglesModManager.Core.Tests\**" />
+    <EmbeddedResource Remove="DigglesModManager.Core.Tests\**" />
+    <None Remove="DigglesModManager.Core.Tests\**" />
     <Compile Remove="bin\**;obj\**;publish\**" />
     <EmbeddedResource Remove="bin\**;obj\**;publish\**" />
     <None Remove="bin\**;obj\**;publish\**" />
