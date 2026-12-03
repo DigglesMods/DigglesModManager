@@ -1,0 +1,41 @@
+// Dev container for the DigglesModManager.
+// - .NET 10 SDK: builds the whole solution. The WinForms UI is compiled for
+//   Windows (EnableWindowsTargeting) but can only run on Windows / Wine.
+//   DigglesModManager.Core is plain net10.0 and runs and tests on Linux.
+// - Python with pefile/capstone/keystone/pillow/numpy to analyse game
+//   executables (for binary patches).
+{
+  "name": "DigglesModManager",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "containerEnv": {
+    // allows building net10.0-windows projects on Linux
+    "EnableWindowsTargeting": "true",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+    "DOTNET_NOLOGO": "1",
+    // Claude Code login and settings live in a volume, so they survive rebuilds
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+  },
+  "mounts": [
+    "source=digglesmodmanager-claude-config,target=/home/vscode/.claude,type=volume",
+    // /game is NOT a copy: it is a bind mount of the real, installed game
+    // (Flatpak Steam path) and writable. Everything changed there in the
+    // container is changed in the real installation and is live when the game
+    // is started from Steam on the host. Treat it with care.
+    // Other Steam installations: adjust the source path.
+    "source=${localEnv:HOME}/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common/Diggles The Myth of Fenris,target=/game,type=bind"
+  ],
+  // ./game (optional, never commit it) can hold a separate, unmodified copy of
+  // the game for experiments. It is not the same as /game.
+  "postCreateCommand": "dotnet restore DigglesModManager.sln",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csdevkit",
+        "ms-python.python",
+        "anthropic.claude-code"
+      ]
+    }
+  }
+}
