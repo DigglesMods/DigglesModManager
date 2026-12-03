@@ -58,6 +58,26 @@ namespace DigglesModManager.Service
         }
 
         /// <summary>
+        /// The patches whose condition is true (or that have none).
+        /// </summary>
+        public static List<ModBinaryPatch> SelectPatches(string modName, IEnumerable<ModBinaryPatch> patches, Func<ModDirectoryCondition, bool> isTrue)
+        {
+            var selected = new List<ModBinaryPatch>();
+            foreach (var patch in patches)
+            {
+                if (patch?.Condition == null || isTrue(patch.Condition))
+                {
+                    selected.Add(patch);
+                }
+                else
+                {
+                    Log.Info($"Mod \"{modName}\": skipped binary patch \"{patch.Id}\" because its condition is not met");
+                }
+            }
+            return selected;
+        }
+
+        /// <summary>
         /// Checks all patches of a mod in memory and logs errors. Changes nothing.
         /// </summary>
         /// <returns>null if a patch cannot be applied</returns>

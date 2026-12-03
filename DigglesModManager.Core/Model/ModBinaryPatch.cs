@@ -33,5 +33,11 @@ namespace DigglesModManager.Model
 
         [JsonPropertyName("edits")]
         public List<ModBinaryEdit> Edits { get; set; } = new List<ModBinaryEdit>();
+
+        /// <summary>
+        /// The patch is only applied if the condition is true (e.g. a mod setting).
+        /// </summary>
+        [JsonPropertyName("condition")]
+        public ModDirectoryCondition Condition { get; set; }
     }
 }

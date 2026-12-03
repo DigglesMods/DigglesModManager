@@ -87,6 +87,8 @@ Only the description of the change is distributed, never a changed exe:
   relative to the game directory. Paths outside of it are rejected.
 - **edits**: all edits of a patch are applied or none. `find` is hex bytes, `??` matches any byte. `replace` has to be
   as long as `find`, `??` keeps the byte. `count` is how often `find` has to occur (default 1), all matches are changed.
+- **condition** (optional): like the condition of a directory (`variable` or `mod`). The patch is skipped if it is false,
+  e.g. so it is only applied together with the textures it needs: `{ "type": "variable", "id": "GROUND_TEXTURES", "value": true }`.
 
 "Let's Mod" stops with an error (naming mod, patch id, file and SHA-256) if `find` does not occur `count` times (e.g. in
 another game version or an already patched file), the hex is invalid, the file is missing or locked (game running), or the

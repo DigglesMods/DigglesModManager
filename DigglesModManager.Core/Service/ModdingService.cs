@@ -117,9 +117,11 @@ namespace DigglesModManager.Service
         public int LetsMod(Mod mod, DirectoryInfo modDirectory, DirectoryInfo gameDirectory, List<Mod> activeMods, IProgressReporter progressBarManipulator)
         {
             BinaryPatchService.PreparedPatches binaryPatches = null;
-            if (mod.Config.BinaryPatches != null && mod.Config.BinaryPatches.Count > 0)
+            var patches = BinaryPatchService.SelectPatches(mod.ModDirectoryName, mod.Config.BinaryPatches ?? new List<ModBinaryPatch>(),
+                condition => condition.IsTrue(mod, activeMods));
+            if (patches.Count > 0)
             {
-                binaryPatches = _binaryPatches.Prepare(mod.ModDirectoryName, mod.Config.BinaryPatches, Paths.ExePath);
+                binaryPatches = _binaryPatches.Prepare(mod.ModDirectoryName, patches, Paths.ExePath);
                 if (binaryPatches == null)
                 {
                     return ERROR_CODE;
