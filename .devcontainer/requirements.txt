@@ -1,0 +1,6 @@
+# Python tools for EXE analysis/patching
+pefile
+capstone
+keystone-engine
+pillow
+numpy
