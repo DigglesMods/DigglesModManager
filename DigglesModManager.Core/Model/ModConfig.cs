@@ -67,5 +67,11 @@ namespace DigglesModManager.Model
         /// </summary>
         [JsonPropertyName("directories")]
         public List<ModDirectory> Directories { get; set; } = new List<ModDirectory>();
+
+        /// <summary>
+        /// Changes of bytes in game files (e.g. Diggles.exe).
+        /// </summary>
+        [JsonPropertyName("binaryPatches")]
+        public List<ModBinaryPatch> BinaryPatches { get; set; } = new List<ModBinaryPatch>();
     }
 }

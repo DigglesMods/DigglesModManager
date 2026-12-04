@@ -32,6 +32,8 @@ namespace DigglesModManager.Service
         /// </summary>
         private readonly Dictionary<string, string> _changedFiles = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
+        private readonly BinaryPatchService _binaryPatches = new BinaryPatchService();
+
         public void ReadModsFromFiles(List<Mod> activeMods, IProgressReporter progressBarManipulator)
         {
             progressBarManipulator.Increment();
@@ -114,6 +116,29 @@ namespace DigglesModManager.Service
 
         public int LetsMod(Mod mod, DirectoryInfo modDirectory, DirectoryInfo gameDirectory, List<Mod> activeMods, IProgressReporter progressBarManipulator)
         {
+            BinaryPatchService.PreparedPatches binaryPatches = null;
+            var patches = BinaryPatchService.SelectPatches(mod.ModDirectoryName, mod.Config.BinaryPatches ?? new List<ModBinaryPatch>(),
+                condition => condition.IsTrue(mod, activeMods));
+            if (patches.Count > 0)
+            {
+                binaryPatches = _binaryPatches.Prepare(mod.ModDirectoryName, patches, Paths.ExePath, mod.ModDirectoryInfo.FullName);
+                if (binaryPatches == null)
+                {
+                    return ERROR_CODE;
+                }
+            }
+
+            var returnValue = LetsModDirectory(mod, modDirectory, gameDirectory, activeMods, progressBarManipulator);
+
+            if (returnValue != ERROR_CODE && binaryPatches != null && !_binaryPatches.Write(binaryPatches, Paths.ExePath))
+            {
+                returnValue = ERROR_CODE;
+            }
+            return returnValue;
+        }
+
+        private int LetsModDirectory(Mod mod, DirectoryInfo modDirectory, DirectoryInfo gameDirectory, List<Mod> activeMods, IProgressReporter progressBarManipulator)
+        {
             var modFiles = modDirectory.GetFiles();
             var gameFiles = gameDirectory.GetFiles();
             var returnValue = SUCCESS_CODE;
@@ -147,6 +172,14 @@ namespace DigglesModManager.Service
                         progressBarManipulator.Increment();
                         continue;
                     }
+                }
+
+                //files used by "replaceFile" of binary patches are no game files
+                if (BinaryPatchService.IsReplaceFile(mod.Config.BinaryPatches ?? new List<ModBinaryPatch>(),
+                    Path.GetRelativePath(mod.ModDirectoryInfo.FullName, modFile.FullName)))
+                {
+                    progressBarManipulator.Increment();
+                    continue;
                 }
 
                 if (filename.StartsWith(ChangeFilePrefix))
@@ -197,6 +230,7 @@ namespace DigglesModManager.Service
                     }
                     Console.WriteLine($"Copy file: {modFile.FullName} --> {targetPath}");
                     newModFile = modFile.CopyTo(targetPath, true);
+                    _binaryPatches.Forget(newModFile.FullName, Paths.ExePath);
 
                     //replace variables (only rewrite the file if something changed to keep e.g. binary files untouched)
                     if (mod.Config.SettingsVariables.Count > 0)
@@ -513,6 +547,7 @@ namespace DigglesModManager.Service
                     Console.WriteLine($"Write to file: {newModFile.FullName} --> {gameDirectory.FullName}\\{filename}");
 
                     File.WriteAllText(newModFile.FullName, origFileContent, GameEncoding.Ansi);
+                    _binaryPatches.Forget(newModFile.FullName, Paths.ExePath);
                 }
                 else if (mode == "change")
                 {
@@ -621,7 +656,7 @@ namespace DigglesModManager.Service
                     RestoreFile.Append(Paths.ExePath, $"{Paths.ExePath}\\{Paths.RestoreFileName}", DirectoryType, rightGameDir.FullName);
                 }
                 //same procedure for subdirectrory
-                var subReturnValue = LetsMod(mod, modDir, rightGameDir, activeMods, progressBarManipulator);
+                var subReturnValue = LetsModDirectory(mod, modDir, rightGameDir, activeMods, progressBarManipulator);
 
                 if (subReturnValue == ERROR_CODE)
                 {
@@ -646,6 +681,9 @@ namespace DigglesModManager.Service
         {
             var errors = new List<string>();
             _changedFiles.Clear();
+            _binaryPatches.Reset();
+            //before the general restore: the backup copy of a patched file is not always moved back
+            PatchRestoreFile.Restore(Paths.ExePath, errors);
             var restoreFilePath = $"{Paths.ExePath}\\{Paths.RestoreFileName}";
             if (!File.Exists(restoreFilePath))
             {

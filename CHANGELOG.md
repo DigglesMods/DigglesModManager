@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 The section of a version is used as description of its GitHub release (see [DevTools/README.md](DevTools/README.md)).
 
+## [Unreleased]
+### Added
+- Mods can change bytes in game files, mainly in Diggles.exe/Wiggles.exe, with `binaryPatches` in their config.json (#42).
+  Only the description of the change is distributed, never a changed exe. Patches can depend on a condition
+  (`condition`), write a file of the mod (`replaceFile`) and search only in a section or near the reference to a
+  string (`section`, `anchor`). See the README and the wiki page "Binary-Patches".
+- The changes are undone by the next "Let's Mod" (also without `restore.dm`, after Steam "Verify integrity of game files"
+  or if the backup copy is missing). `restore-patches.json` in the game directory stores what was changed.
+- Tests for the patch logic (project `DigglesModManager.Core.Tests`, `dotnet test`).
+
 ## [v1.4.0] - 2026-11-29
 ### Added
 - Mods can declare dependencies on other mods in their config.json: required mods are activated automatically and are
