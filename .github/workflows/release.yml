@@ -50,14 +50,13 @@ jobs:
       shell: bash
       run: |
         DevTools/changelog-section.sh "${{ steps.version.outputs.version }}" > bin/release-package/notes.md
-        # not a release (pull request, manual run): the version may not be released yet, use the unreleased changes
-        if [[ "$GITHUB_REF" != refs/tags/* ]] && ! grep -q '[^[:space:]]' bin/release-package/notes.md; then
-          echo "::notice::CHANGELOG.md has no section for ${{ steps.version.outputs.version }} yet, using [Unreleased]"
-          DevTools/changelog-section.sh "Unreleased" > bin/release-package/notes.md
-        fi
+        # the section is only required for a release (tag), not for pull requests or manual runs
         if ! grep -q '[^[:space:]]' bin/release-package/notes.md; then
-          echo "::error::CHANGELOG.md has no section for ${{ steps.version.outputs.version }}"
-          exit 1
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            echo "::error::CHANGELOG.md has no section for ${{ steps.version.outputs.version }}"
+            exit 1
+          fi
+          echo "::notice::CHANGELOG.md has no section for ${{ steps.version.outputs.version }} yet (required for the release)"
         fi
         echo "" >> bin/release-package/notes.md
         cat bin/release-package/included-mods.md >> bin/release-package/notes.md
