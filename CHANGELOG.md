@@ -12,6 +12,11 @@ The section of a version is used as description of its GitHub release (see [DevT
   - `incompatibilities[].version`: an incompatibility only applies to the given versions of the other mod.
   - The ranges use the npm/semver notation known from Fabric (`>=1.6`, `>=1.6 <2.0`, `^1.6`, `~1.6`, `1.6.x`, `*`, `||`).
 - Unit tests for the patch logic (DigglesModManager.Tests), run by the build workflow.
+- The release package contains the mod [EnginePatch](https://github.com/DigglesMods/EnginePatch), a base mod that lets
+  other mods change engine values while the game starts.
+
+### Changed
+- Hidden files and directories of the mods (like `.gitignore`) are not part of the release package anymore.
 
 ## [v1.4.0] - 2026-11-29
 ### Added
