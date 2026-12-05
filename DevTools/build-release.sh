@@ -43,8 +43,9 @@ IFS=',' read -r -a modNames <<< "$(tr -d '\r\n' < "$devTools/mod-names.txt")"
 echo "### Included mod versions" > "$out/included-mods.md"
 for mod in "${modNames[@]}"; do
 	git clone --quiet --depth 1 "https://github.com/$organization/$mod.git" "$package/Mods/$mod"
-	# .github would be copied into the game directory by the mod manager
-	rm -rf "$package/Mods/$mod/.git" "$package/Mods/$mod/.github"
+	# hidden files and directories (.git, .github, .gitignore, .tools of EnginePatch, ...) would be copied into the
+	# game directory by the mod manager
+	find "$package/Mods/$mod" -mindepth 1 -maxdepth 1 -name '.*' -exec rm -rf {} +
 	modVersion=$(grep -a -o -m 1 '"version" *: *"[^"]*"' "$package/Mods/$mod/config.json" | sed -e 's/.*"\([^"]*\)"$/\1/' || true)
 	echo "- $mod ${modVersion:+v$modVersion}" >> "$out/included-mods.md"
 done
