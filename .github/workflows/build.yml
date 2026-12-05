@@ -21,6 +21,9 @@ jobs:
     - name: Build
       run: dotnet build DigglesModManager.sln -c Release
 
+    - name: Test
+      run: dotnet test DigglesModManager.sln -c Release --no-build
+
     - name: Publish (self-contained single file)
       run: dotnet publish DigglesModManager.csproj -p:PublishProfile=SelfContained
 

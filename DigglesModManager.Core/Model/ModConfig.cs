@@ -15,6 +15,14 @@ namespace DigglesModManager.Model
         public string Version { get; set; }
 
         /// <summary>
+        /// The versions of the mod manager that can handle this mod, as version range (see <see cref="ModVersionRange"/>),
+        /// e.g. "&gt;=1.5". If the mod manager does not match, the mod cannot be activated. Optional (default: any version).
+        /// Mod managers older than 1.5 ignore this field.
+        /// </summary>
+        [JsonPropertyName("modManagerVersion")]
+        public string ModManagerVersion { get; set; }
+
+        /// <summary>
         /// The author(s) of the mod.
         /// </summary>
         [JsonPropertyName("author")]

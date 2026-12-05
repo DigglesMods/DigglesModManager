@@ -46,5 +46,13 @@ namespace DigglesModManager.Model
         /// </summary>
         [JsonPropertyName("reason")]
         public ModTranslationString Reason { get; set; }
+
+        /// <summary>
+        /// The versions of the other mod this incompatibility applies to, as version range (see <see cref="ModVersionRange"/>),
+        /// e.g. "&lt;1.2" if a later version of the other mod fixed the conflict. If the version of the other mod is unknown,
+        /// the incompatibility applies. Optional (default: all versions).
+        /// </summary>
+        [JsonPropertyName("version")]
+        public string Version { get; set; }
     }
 }

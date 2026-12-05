@@ -14,6 +14,11 @@ namespace DigglesModManager
     public partial class FormMain : Form
     {
         public static string _language = "en";
+
+        /// <summary>
+        /// The version of this mod manager (for "modManagerVersion" in the config.json of the mods).
+        /// </summary>
+        private static readonly ModVersion ModManagerVersion = ModVersion.FromSystemVersion(typeof(FormMain).Assembly.GetName().Version);
         private static Dictionary<string, ToolStripMenuItem> languageMenuItems = new Dictionary<string, ToolStripMenuItem>();
 
         private bool moddingServiceRunning = false;
@@ -179,7 +184,14 @@ namespace DigglesModManager
             _installedMods = activeMods.Concat(availableMods).ToList();
             foreach (var mod in _installedMods)
             {
-                mod.DependencyMessages = ModDependencyResolver.GetDependencyMessages(mod, _installedMods);
+                mod.DependencyMessages = ModDependencyResolver.GetDependencyMessages(mod, _installedMods, ModManagerVersion);
+            }
+            //active mods that this mod manager cannot handle (e.g. after a downgrade) are deactivated
+            var unsupportedActiveMods = ModDependencyResolver.GetModsNotSupportedByModManager(activeMods, ModManagerVersion);
+            foreach (var mod in unsupportedActiveMods)
+            {
+                activeMods.Remove(mod);
+                availableMods.Add(mod);
             }
 
             var configErrors = new List<string>();
@@ -203,6 +215,20 @@ namespace DigglesModManager
             {
                 Helpers.ShowErrorMessage(configError);
             }
+            if (unsupportedActiveMods.Count > 0)
+            {
+                Helpers.ShowErrorMessage(FormatModManagerVersionError(Resources.ModManagerVersion_Deactivated, unsupportedActiveMods));
+            }
+        }
+
+        /// <summary>
+        /// Formats a message about mods that cannot be handled by this mod manager version.
+        /// </summary>
+        private string FormatModManagerVersionError(string text, IEnumerable<Mod> mods)
+        {
+            return text
+                .Replace("MODS", string.Join("\n", mods.Select(m => $"- {m.GetName(_language)}: Mod Manager {m.Config.ModManagerVersion.Trim()}")))
+                .Replace("VERSION", ModManagerVersion.ToString());
         }
 
         /// <summary>
@@ -333,8 +359,15 @@ namespace DigglesModManager
                         .Replace("MOD", selectedMod.GetName(_language)));
                     return;
                 }
-                //incompatibilities ("error") between the mods to be activated (e.g. a required mod is incompatible)
                 var modsToActivate = requiredMods.Append(selectedMod).ToList();
+                //mods that need another version of the mod manager cannot be activated
+                var unsupportedMods = ModDependencyResolver.GetModsNotSupportedByModManager(modsToActivate, ModManagerVersion);
+                if (unsupportedMods.Count > 0)
+                {
+                    Helpers.ShowErrorMessage(FormatModManagerVersionError(Resources.ModManagerVersion_NotSupported, unsupportedMods));
+                    return;
+                }
+                //incompatibilities ("error") between the mods to be activated (e.g. a required mod is incompatible)
                 var internalConflicts = ModDependencyResolver.GetIncompatiblePairs(modsToActivate, ModIncompatibilityType.Error);
                 if (internalConflicts.Count > 0)
                 {
@@ -363,6 +396,18 @@ namespace DigglesModManager
                 {
                     Helpers.ShowMessage(Resources.Incompatibilities_WarningActive
                         .Replace("MODS", string.Join("\n", warningMods.Select(m => $"- {m.GetName(_language)}")))
+                        .Replace("MOD", selectedMod.GetName(_language)), Resources.Warning);
+                }
+                //dependencies with a version that does not match: the mod is activated, but the user is warned
+                var modsAfterActivation = activeMods.Concat(modsToActivate).ToList();
+                var versionWarnings = modsToActivate
+                    .SelectMany(mod => ModDependencyResolver.GetDependencyVersionWarnings(mod, modsAfterActivation)
+                        .Select(warning => $"- {mod.GetName(_language)}: {warning.getString(_language)}"))
+                    .ToList();
+                if (versionWarnings.Count > 0)
+                {
+                    Helpers.ShowMessage(Resources.Dependencies_VersionMismatch
+                        .Replace("MODS", string.Join("\n", versionWarnings))
                         .Replace("MOD", selectedMod.GetName(_language)), Resources.Warning);
                 }
                 foreach (var requiredMod in requiredMods)
@@ -524,6 +569,13 @@ namespace DigglesModManager
             // check the mod dependencies (e.g. if the json file was edited manually)
             ApplyDependencyOrder();
             var currentActiveMods = GetMods(activeModsListView);
+            var unsupportedMods = ModDependencyResolver.GetModsNotSupportedByModManager(currentActiveMods, ModManagerVersion);
+            if (unsupportedMods.Count > 0)
+            {
+                SetMessage(Resources.Error, Color.Red);
+                Helpers.ShowErrorMessage(FormatModManagerVersionError(Resources.ModManagerVersion_NotSupported, unsupportedMods));
+                return;
+            }
             var modsWithMissingDependencies = currentActiveMods
                 .Select(mod => (mod, missing: ModDependencyResolver.GetMissingRequiredMods(mod, currentActiveMods)))
                 .Where(entry => entry.missing.Count > 0)

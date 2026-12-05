@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 The section of a version is used as description of its GitHub release (see [DevTools/README.md](DevTools/README.md)).
 
+## [Unreleased]
+### Added
+- Version requirements in the config.json of a mod (#57):
+  - `modManagerVersion`: the mod can only be activated with a matching mod manager version.
+  - `dependencies[].version`: the user is warned if the installed version of a dependency does not match.
+  - `incompatibilities[].version`: an incompatibility only applies to the given versions of the other mod.
+  - The ranges use the npm/semver notation known from Fabric (`>=1.6`, `>=1.6 <2.0`, `^1.6`, `~1.6`, `1.6.x`, `*`, `||`).
+- Unit tests for the patch logic (DigglesModManager.Tests), run by the build workflow.
+
 ## [v1.4.0] - 2026-11-29
 ### Added
 - Mods can declare dependencies on other mods in their config.json: required mods are activated automatically and are

@@ -17,9 +17,9 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- sources of the other projects in this repository -->
-    <Compile Remove="DigglesModManager.Core\**" />
-    <EmbeddedResource Remove="DigglesModManager.Core\**" />
-    <None Remove="DigglesModManager.Core\**" />
+    <Compile Remove="DigglesModManager.Core\**;DigglesModManager.Tests\**" />
+    <EmbeddedResource Remove="DigglesModManager.Core\**;DigglesModManager.Tests\**" />
+    <None Remove="DigglesModManager.Core\**;DigglesModManager.Tests\**" />
     <Compile Remove="bin\**;obj\**;publish\**" />
     <EmbeddedResource Remove="bin\**;obj\**;publish\**" />
     <None Remove="bin\**;obj\**;publish\**" />

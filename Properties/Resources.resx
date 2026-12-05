@@ -225,4 +225,16 @@ MODS</value>
     <value>The mod "MOD" is not fully compatible with the following active mods. Where both mods change the same code, the changes of the mod higher in the list win:
 MODS</value>
   </data>
+  <data name="ModManagerVersion_NotSupported" xml:space="preserve">
+    <value>The following mods require another version of the Mod Manager (this is VERSION). Please update the Mod Manager:
+MODS</value>
+  </data>
+  <data name="ModManagerVersion_Deactivated" xml:space="preserve">
+    <value>The following mods were deactivated, because they require another version of the Mod Manager (this is VERSION). Please update the Mod Manager:
+MODS</value>
+  </data>
+  <data name="Dependencies_VersionMismatch" xml:space="preserve">
+    <value>The mod "MOD" is activated, but the versions of the mods it depends on do not match. The mods may not work correctly:
+MODS</value>
+  </data>
 </root>

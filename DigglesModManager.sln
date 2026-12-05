@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DigglesModManager", "Diggle
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DigglesModManager.Core", "DigglesModManager.Core\DigglesModManager.Core.csproj", "{729541C9-1C49-4229-AAD6-65E3A78A7BCD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DigglesModManager.Tests", "DigglesModManager.Tests\DigglesModManager.Tests.csproj", "{B63D77DC-2CD3-432C-8936-7BDA7E6B5F76}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -41,6 +43,18 @@ Global
 		{729541C9-1C49-4229-AAD6-65E3A78A7BCD}.Release|x64.Build.0 = Release|Any CPU
 		{729541C9-1C49-4229-AAD6-65E3A78A7BCD}.Release|x86.ActiveCfg = Release|Any CPU
 		{729541C9-1C49-4229-AAD6-65E3A78A7BCD}.Release|x86.Build.0 = Release|Any CPU
+		{B63D77DC-2CD3-432C-8936-7BDA7E6B5F76}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B63D77DC-2CD3-432C-8936-7BDA7E6B5F76}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B63D77DC-2CD3-432C-8936-7BDA7E6B5F76}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{B63D77DC-2CD3-432C-8936-7BDA7E6B5F76}.Debug|x64.Build.0 = Debug|Any CPU
+		{B63D77DC-2CD3-432C-8936-7BDA7E6B5F76}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{B63D77DC-2CD3-432C-8936-7BDA7E6B5F76}.Debug|x86.Build.0 = Debug|Any CPU
+		{B63D77DC-2CD3-432C-8936-7BDA7E6B5F76}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B63D77DC-2CD3-432C-8936-7BDA7E6B5F76}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B63D77DC-2CD3-432C-8936-7BDA7E6B5F76}.Release|x64.ActiveCfg = Release|Any CPU
+		{B63D77DC-2CD3-432C-8936-7BDA7E6B5F76}.Release|x64.Build.0 = Release|Any CPU
+		{B63D77DC-2CD3-432C-8936-7BDA7E6B5F76}.Release|x86.ActiveCfg = Release|Any CPU
+		{B63D77DC-2CD3-432C-8936-7BDA7E6B5F76}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
