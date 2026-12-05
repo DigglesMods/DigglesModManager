@@ -65,12 +65,56 @@ A mod can also declare mods it is not (fully) compatible with. It is enough if o
 
 The optional `reason` is shown to the user. Older versions of the mod manager ignore the field.
 
+## Version requirements (for mod developers)
+Since version 1.5 a mod can declare which versions of the mod manager and of other mods it needs. All fields are
+optional, without them any version matches:
+
+```json
+"version": "0.4.0",
+"modManagerVersion": ">=1.5",
+"dependencies": [
+    { "id": "BugFix", "version": ">=1.6" },
+    { "id": "DigglesHDmod", "required": false, "version": ">=0.3 <1.0" }
+],
+"incompatibilities": [
+    { "id": "CommandF9", "type": "warning", "version": "<1.2" }
+]
+```
+
+- **`modManagerVersion`**: if the mod manager does not match, the mod cannot be activated and the user is asked to
+  update the mod manager. Active mods that do not match are deactivated. Mod managers older than 1.5 ignore the field,
+  so a mod that needs a new feature should require at least the version that introduced it.
+- **`dependencies[].version`**: the range refers to the installed version (`version` in the config.json) of the other
+  mod. If it does not match (too old or too new) or is unknown, the user is warned, but the mod can still be activated.
+  Optional dependencies are only checked if the other mod is installed.
+- **`incompatibilities[].version`**: the incompatibility only applies to these versions of the other mod (e.g. if a
+  later version fixed the conflict). If the version of the other mod is unknown, it applies.
+
+The ranges use the npm/semver notation (like Fabric mods for Minecraft):
+
+| Range | Meaning |
+|---|---|
+| `>=1.6` | 1.6 or newer (the usual "minimum version") |
+| `>=1.6 <2.0` | a space means AND |
+| `>1.6`, `<2.0`, `<=1.9`, `=1.6.1` (or just `1.6.1`) | comparison operators |
+| `^1.6` | `>=1.6 <2.0` (the first non-zero component stays the same: `^0.3` = `>=0.3 <0.4`) |
+| `~1.6` | `>=1.6 <1.7` |
+| `1.6.x`, `1.x` | wildcards: `>=1.6 <1.7`, `>=1 <2` |
+| `*` | any version |
+| `>=1.0 <1.3 \|\| >=1.5` | OR |
+
+Versions are compared numerically component by component, missing components count as 0 (`1.6` = `1.6.0`), and a
+leading `v` is ignored (`v1.6` = `1.6`). Pre-release versions like `1.6-beta` are not supported. An invalid range is
+shown as a warning on the mod and is ignored (an incompatibility with an invalid range is ignored completely).
+
 ## Building
 The mod manager is a Windows Forms application for .NET 10. The patch logic is located in the project
 `DigglesModManager.Core` (without any UI dependency).
 
 ```
 dotnet build DigglesModManager.sln
+# unit tests (DigglesModManager.Tests)
+dotnet test DigglesModManager.sln
 # self-contained single exe (used for releases): bin/publish/self-contained
 dotnet publish DigglesModManager.csproj -p:PublishProfile=SelfContained
 # small single exe which needs the installed .NET Desktop Runtime 10: bin/publish/framework-dependent

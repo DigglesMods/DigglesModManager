@@ -146,6 +146,33 @@ namespace DigglesModManager.Properties {
         }
 
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The mod &quot;MOD&quot; is activated, but the versions of the mods it depends on do not match. ähnelt.
+        /// </summary>
+        internal static string Dependencies_VersionMismatch {
+            get {
+                return ResourceManager.GetString("Dependencies_VersionMismatch", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The following mods were deactivated, because they require another version of the Mod Manager. ähnelt.
+        /// </summary>
+        internal static string ModManagerVersion_Deactivated {
+            get {
+                return ResourceManager.GetString("ModManagerVersion_Deactivated", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die The following mods require another version of the Mod Manager. ähnelt.
+        /// </summary>
+        internal static string ModManagerVersion_NotSupported {
+            get {
+                return ResourceManager.GetString("ModManagerVersion_NotSupported", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die The order was adjusted to the mod dependencies. ähnelt.
         /// </summary>
         internal static string Dependencies_OrderChanged {
