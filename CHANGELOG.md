@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 The section of a version is used as description of its GitHub release (see [DevTools/README.md](DevTools/README.md)).
 
-## [v1.5.0] - 2026-12-12
+## [Unreleased]
 ### Added
 - Version requirements in the config.json of a mod (#57):
   - `modManagerVersion`: the mod can only be activated with a matching mod manager version.
