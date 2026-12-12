@@ -15,6 +15,20 @@ The file must only contain the comma-separated names (no comments, no line break
 
 Before a release, make sure that all listed mods are at their latest version (the release script clones the current default branch of each mod).
 
+### Mods maintained in another repository (RevisedPlanner)
+Some repositories in DigglesMods are forks of a mod that is maintained by its author in their own repository.
+The author keeps the control of the mod (code, version numbers, changelog), the DigglesMods fork is only used to publish
+releases (GitHub release and release package of the DigglesModManager). At the moment this is RevisedPlanner
+(fork of [saibantes/Wiggles.RevisedPlanner.mod](https://github.com/saibantes/Wiggles.RevisedPlanner.mod)):
+- `main` mirrors `main` of the author. Never commit to it, only sync it (button "Sync fork" on GitHub, or
+  `git fetch upstream` and fast-forward `main` to `upstream/main`).
+- `digglesmods` is the default branch and the release branch, so the release package and the deployment workflow
+  use it. Merge `main` into it (merge, no rebase or squash), then tag a release there with the version number of the
+  author (`config.json` and `CHANGELOG.md` of the author).
+- Changes of our own go to the author as pull request (from a branch based on `main`). If they are needed before the
+  author merges them, merge the same branch into `digglesmods` too, so the next sync has no conflicts.
+- Ideally `digglesmods` has no differences to `main` of the author.
+
 ## packaged-files.txt
 A comma-separated list of all files which have to be packaged inside a `DigglesModManager-VERSION.zip`. Since version 1.4 this is only the self-contained `DigglesModManager.exe` (no dlls) plus LICENSE and README.md.
 This text file is used by `build-release.sh` to build a release-package properly.
