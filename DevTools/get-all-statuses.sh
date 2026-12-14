@@ -7,8 +7,10 @@ then
 	IFS=$',' read -d '' -r -a repoNames < $SCRIPT_DIR/mod-names.txt
 
 	## iterte over every repo
-	for repo in "${repoNames[@]}"
+	for entry in "${repoNames[@]}"
 	do
+		entry="${entry//[$'\r\n']}"
+		repo="${entry%%=*}"
 		if [ -d "$repo" ]; then
 			echo "Checking '$repo'"
 			cd $repo

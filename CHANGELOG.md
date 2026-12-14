@@ -18,6 +18,7 @@ The section of a version is used as description of its GitHub release (see [DevT
 ### Changed
 - Hidden files and directories of the mods (like `.gitignore`) are not part of the release package anymore.
 - The release package contains BugFix v1.6.2, which fixes babies not working together with other mods that add events (the game has room for only 128 event names, see DigglesMods/BugFix#52), and Recycling v0.6, which no longer uses own events.
+- RevisedPlanner is taken from the latest release of its author [saibantes](https://github.com/saibantes/Wiggles.RevisedPlanner.mod) (v0.4.0).
 
 ## [v1.4.0] - 2026-11-29
 ### Added

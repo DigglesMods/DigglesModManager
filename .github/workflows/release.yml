@@ -44,6 +44,9 @@ jobs:
 
     - name: Build release package
       shell: bash
+      env:
+        # avoids the rate limit of the GitHub API (latest release of mods maintained in other repositories)
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: DevTools/build-release.sh
 
     - name: Release notes

@@ -11,23 +11,26 @@ Run the given scripts with `./script.sh`. Some scripts may be executed from a pr
 A comma-separated list of all mod-repositories existing on github. At the moment it has to be edited manually. This text file is used
 by `clone-all-mods.sh`, `get-all-statuses.sh` and `build-release.sh` at the moment.
 
-The file must only contain the comma-separated names (no comments, no line breaks).
+The file must only contain the comma-separated entries (no comments, no line breaks). An entry is either
+- the name of a repository of DigglesMods (`BugFix`): the release package contains its current default branch, or
+- `Name=owner/repository` for a mod maintained by its author in their own repository
+  (`RevisedPlanner=saibantes/Wiggles.RevisedPlanner.mod`): the release package contains its latest GitHub release in
+  the directory `Name`.
 
-Before a release, make sure that all listed mods are at their latest version (the release script clones the current default branch of each mod).
+Before a release, make sure that all listed mods are at their latest version.
 
 ### Mods maintained in another repository (RevisedPlanner)
-Some repositories in DigglesMods are forks of a mod that is maintained by its author in their own repository.
-The author keeps the control of the mod (code, version numbers, changelog), the DigglesMods fork is only used to publish
-releases (GitHub release and release package of the DigglesModManager). At the moment this is RevisedPlanner
-(fork of [saibantes/Wiggles.RevisedPlanner.mod](https://github.com/saibantes/Wiggles.RevisedPlanner.mod)):
-- `main` mirrors `main` of the author. Never commit to it, only sync it (button "Sync fork" on GitHub, or
-  `git fetch upstream` and fast-forward `main` to `upstream/main`).
-- `digglesmods` is the default branch and the release branch, so the release package and the deployment workflow
-  use it. Merge `main` into it (merge, no rebase or squash), then tag a release there with the version number of the
-  author (`config.json` and `CHANGELOG.md` of the author).
-- Changes of our own go to the author as pull request (from a branch based on `main`). If they are needed before the
-  author merges them, merge the same branch into `digglesmods` too, so the next sync has no conflicts.
-- Ideally `digglesmods` has no differences to `main` of the author.
+Some mods are maintained by their author in their own repository, who keeps the control of the mod (code, version
+numbers, changelog, releases). At the moment this is RevisedPlanner by saibantes
+([saibantes/Wiggles.RevisedPlanner.mod](https://github.com/saibantes/Wiggles.RevisedPlanner.mod)):
+- The release package of the DigglesModManager contains the latest release of the author (see above), so nothing has
+  to be done in DigglesMods when the author publishes a new version.
+- [DigglesMods/RevisedPlanner](https://github.com/DigglesMods/RevisedPlanner) is a fork that is only used for pull
+  requests to the author. Its `main` mirrors `main` of the author: never commit to it, only sync it (button
+  "Sync fork" on GitHub, or `git fetch upstream` and fast-forward `main` to `upstream/main`). Changes of our own go to
+  the author as pull request from a branch based on `main`.
+- The fork publishes no releases anymore (the branch `digglesmods` and the releases up to v0.3.0 are kept only for
+  the history).
 
 ## packaged-files.txt
 A comma-separated list of all files which have to be packaged inside a `DigglesModManager-VERSION.zip`. Since version 1.4 this is only the self-contained `DigglesModManager.exe` (no dlls) plus LICENSE and README.md.
@@ -93,8 +96,8 @@ release is the section of the version in `CHANGELOG.md`, followed by the list of
 ## build-release.sh
 Builds the release package `bin/release-package/DigglesModManager-<version>.zip` (used by the release workflow):
 the self-contained `DigglesModManager.exe` (`dotnet publish -p:PublishProfile=SelfContained`), the files of
-`packaged-files.txt` and the directory `Mods` with all mods of `mod-names.txt` (cloned from GitHub, without `.git` and
-`.github`). It can also be run locally with Git Bash and the .NET 10 SDK: `DevTools/build-release.sh`
+`packaged-files.txt` and the directory `Mods` with all mods of `mod-names.txt` (cloned from GitHub, without hidden
+files and directories like `.git` and `.github`). It can also be run locally with Git Bash and the .NET 10 SDK: `DevTools/build-release.sh`
 
 ## changelog-section.sh
 Prints the section of a version from `CHANGELOG.md`: `DevTools/changelog-section.sh v1.4.0`
