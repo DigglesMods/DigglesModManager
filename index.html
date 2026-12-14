@@ -23,18 +23,18 @@
 
         <ul>
             <li>
-                <a href="https://github.com/DigglesMods/DigglesModManager/releases/download/v1.4.0/DigglesModManager-1.4.0.zip">Download
-                    - 1.4.0<strong>DigglesModManager</strong></a></li>
+                <a href="https://github.com/DigglesMods/DigglesModManager/releases/download/v1.5.0/DigglesModManager-1.5.0.zip">Download
+                    - 1.5.0<strong>DigglesModManager</strong></a></li>
             <li><a href="https://github.com/DigglesMods/DigglesModManager/releases">View On <strong>GitHub</strong></a></li>
         </ul>
-		
-		<p class="view">
-			Optional Mod Download:
-		</p>
+
+        <p class="view">
+            Optional Mod Download:
+        </p>
         <ul>
             <li>
-                <a href="https://github.com/DigglesMods/DigglesHDmod/releases/download/v0.3/DigglesHDmod-v0.3.zip">Download
-                    - 0.3 (by ZarfaZ)<strong>DigglesHDmod (beta)</strong></a></li> 
+                <a href="https://github.com/DigglesMods/DigglesHDmod/releases/download/v0.4/DigglesHDmod-v0.4.zip">Download
+                    - 0.4 (by ZarfaZ)<strong>DigglesHDmod (beta)</strong></a></li>
             <li><a href="https://github.com/DigglesMods/DigglesHDmod/releases">View On <strong>GitHub</strong></a></li>
         </ul>
         <p class="view">
@@ -64,42 +64,44 @@
         <p>No .NET runtime has to be installed. If the game is installed in <code>C:\Program Files</code>, start the mod manager as administrator.
             More details are in the <a href="https://github.com/DigglesMods/DigglesModManager#installation-windows">README</a>.</p>
         <p><b>Linux:</b> the mod manager also runs with Wine, Lutris or Steam/Proton, see
-            <a href="https://github.com/DigglesMods/DigglesModManager#usage-on-linux-wine-lutris-steamproton">Usage on Linux</a>.
-            Feedback is very welcome in <a href="https://github.com/DigglesMods/DigglesModManager/issues/48">issue #48</a>.</p>
+            <a href="https://github.com/DigglesMods/DigglesModManager#usage-on-linux-wine-lutris-steamproton">Usage on Linux</a>.</p>
 
-        <h2>What's new in 1.4.0</h2>
+        <h2>What's new in 1.5.0</h2>
         <ul>
-            <li>Mods can require other mods (they are activated automatically and applied first) and warn about incompatible mods.</li>
-            <li>New mod RevisedPlanner (by Saibantes) and many new fixes in BugFix (v1.6.1).</li>
-            <li>Updated to .NET 10, no runtime installation needed; better logging (<code>diggles-mod-manager.log</code>).</li>
-            <li>A moved or copied game directory can still be restored; the order of the active mods is kept.</li>
+            <li>Mods can declare which versions they need: of the mod manager, of required mods and of incompatible mods.</li>
+            <li>New base mod EnginePatch (by Chris1231): mods can change engine values of the game. Barrow uses it to change
+                the number of wheelbarrow slots.</li>
+            <li>RevisedPlanner (by Saibantes) is now taken from the releases of its author, this package contains v0.4.0.</li>
+            <li>New mod versions, among others BugFix v1.6.2 (babies work together with other mods that add events)
+                and Recycling v0.6.</li>
         </ul>
-        <p>All changes: <a href="https://github.com/DigglesMods/DigglesModManager/releases/tag/v1.4.0">release notes of 1.4.0</a>.</p>
+        <p>All changes: <a href="https://github.com/DigglesMods/DigglesModManager/releases/tag/v1.5.0">release notes of 1.5.0</a>.</p>
 
         <h2>Currently available mods:</h2>
         <ul>
-            <li><a href="https://github.com/DigglesMods/Barrow/wiki">Barrow</a> (*)</li>
-            <li><a href="https://github.com/DigglesMods/BetterStorage/wiki">BetterStorage</a> (*)</li>
-            <li><a href="https://github.com/DigglesMods/BugFix/wiki">BugFix</a></li>
-            <li><a href="https://github.com/DigglesMods/ChangeCampaignClan/wiki">ChangeCampaignClan</a></li>
-            <li><a href="https://github.com/DigglesMods/ChangeGameSettings/wiki">ChangeGameSettings</a></li>
-            <li><a href="https://github.com/DigglesMods/CommandF9/wiki">CommandF9</a></li>
-            <li><a href="https://github.com/DigglesMods/DroppingResources/wiki">DroppingResources</a></li>
-            <li><a href="https://github.com/DigglesMods/DwarfStatistics/wiki">DwarfStatistics</a></li>
-            <li><a href="https://github.com/DigglesMods/ElfPatch/releases">ElfPatch</a></li>
-            <li><a href="https://github.com/DigglesMods/MushroomSettings/wiki">MushroomSettings</a></li>
-            <li><a href="https://github.com/DigglesMods/PowerPotion/wiki">PowerPotion</a> (*)</li>
-            <li><a href="https://github.com/DigglesMods/ProductionStatistics/wiki">ProductionStatistics</a></li>
-            <li><a href="https://github.com/DigglesMods/RareResources/wiki">RareResources</a> (*)</li>
-            <li><a href="https://github.com/DigglesMods/RevisedPlanner#readme">RevisedPlanner</a> (by Saibantes, requires BugFix)</li>
-            <li><a href="https://github.com/DigglesMods/Recycling/releases">Recycling</a></li>
-            <li><a href="https://github.com/DigglesMods/Rimless/wiki">Rimless</a></li>
-            <li><a href="https://github.com/DigglesMods/StoneDoor/wiki">StoneDoor</a> (*)</li>
-            <li><a href="https://github.com/DigglesMods/SwitcherGeneratorDungeon/wiki">SwitcherGeneratorDungeon</a></li>
+            <li><a href="https://github.com/DigglesMods/Barrow/wiki">Barrow</a> v1.5 (*) (requires EnginePatch)</li>
+            <li><a href="https://github.com/DigglesMods/BetterStorage/wiki">BetterStorage</a> v1.5 (*)</li>
+            <li><a href="https://github.com/DigglesMods/BugFix/wiki">BugFix</a> v1.6.2</li>
+            <li><a href="https://github.com/DigglesMods/ChangeCampaignClan/wiki">ChangeCampaignClan</a> v0.2</li>
+            <li><a href="https://github.com/DigglesMods/ChangeGameSettings/wiki">ChangeGameSettings</a> v1.4</li>
+            <li><a href="https://github.com/DigglesMods/CommandF9/wiki">CommandF9</a> v1.1</li>
+            <li><a href="https://github.com/DigglesMods/DroppingResources/wiki">DroppingResources</a> v1.1</li>
+            <li><a href="https://github.com/DigglesMods/DwarfStatistics/wiki">DwarfStatistics</a> v1.2</li>
+            <li><a href="https://github.com/DigglesMods/ElfPatch/releases">ElfPatch</a> v1.0</li>
+            <li><a href="https://github.com/DigglesMods/EnginePatch/wiki">EnginePatch</a> v1.0.0 (by Chris1231, base mod for other mods)</li>
+            <li><a href="https://github.com/DigglesMods/MushroomSettings/wiki">MushroomSettings</a> v1.0</li>
+            <li><a href="https://github.com/DigglesMods/PowerPotion/wiki">PowerPotion</a> v1.4.1 (*)</li>
+            <li><a href="https://github.com/DigglesMods/ProductionStatistics/wiki">ProductionStatistics</a> v0.7</li>
+            <li><a href="https://github.com/DigglesMods/RareResources/wiki">RareResources</a> v1.3 (*)</li>
+            <li><a href="https://github.com/saibantes/Wiggles.RevisedPlanner.mod#readme">RevisedPlanner</a> v0.4.0 (by Saibantes, requires BugFix)</li>
+            <li><a href="https://github.com/DigglesMods/Recycling/wiki">Recycling</a> v0.6</li>
+            <li><a href="https://github.com/DigglesMods/Rimless/wiki">Rimless</a> v1.0</li>
+            <li><a href="https://github.com/DigglesMods/StoneDoor/wiki">StoneDoor</a> v1.2 (*)</li>
+            <li><a href="https://github.com/DigglesMods/SwitcherGeneratorDungeon/wiki">SwitcherGeneratorDungeon</a> v1.2</li>
         </ul>
         <h2>Download other mods separately:</h2>
         <ul>
-            <li><a href="https://github.com/DigglesMods/DigglesHDmod/releases">DigglesHDmod</a> (by ZarfaZ)</li>
+            <li><a href="https://github.com/DigglesMods/DigglesHDmod/releases">DigglesHDmod</a> (by ZarfaZ, requires EnginePatch)</li>
         </ul>
         <p>Mod your favourite game! Wiggles/Diggles - The Myth of Fenris.</p>
     </section>
