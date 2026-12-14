@@ -1,0 +1,128 @@
+<!doctype html>
+<!--
+    Template of https://digglesmods.github.io/DigglesModManager/ (published on the branch gh-pages).
+    DevTools/build-page.sh replaces the placeholders, the workflow .github/workflows/page.yml publishes it with every release:
+    - @VERSION@: version of the release (without "v"), @HDMOD_VERSION@: latest release of DigglesHDmod (without "v")
+    - @MOD:Name@: version of the mod "Name" in the release package (directory name of mod-names.txt)
+    Every mod of the release package needs an entry in the mod list. "What's new" is updated by hand for each release.
+-->
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="chrome=1">
+    <title>Mod Manager for Diggles a.k.a Wiggles</title>
+
+    <link rel='shortcut icon' href='images/favicon.ico'/>
+    <link rel="stylesheet" href="stylesheets/styles.css">
+    <link rel="stylesheet" href="stylesheets/github-light.css">
+    <meta name="viewport" content="width=device-width">
+    <meta name="description" content="Mods for the popular game Diggles - The Myth of Fenris also known as Wiggles" />
+    <meta http-equiv="content-language" content="en">
+</head>
+<body>
+<div class="wrapper">
+    <header>
+        <h1><img src="images/favicon.ico" style="width:24px" alt="Icon of DigglesModManager showing a Diggle" title="DigglesModManager for Wiggles"/> Mod Manager for Diggles a.k.a Wiggles</h1>
+
+        <p class="view"><a href="https://github.com/DigglesMods/DigglesModManager">View the Project on GitHub
+            <small>DigglesMods/DigglesModManager</small>
+        </a></p>
+
+        <ul>
+            <li>
+                <a href="https://github.com/DigglesMods/DigglesModManager/releases/download/v@VERSION@/DigglesModManager-@VERSION@.zip">Download
+                    - @VERSION@<strong>DigglesModManager</strong></a></li>
+            <li><a href="https://github.com/DigglesMods/DigglesModManager/releases">View On <strong>GitHub</strong></a></li>
+        </ul>
+
+        <p class="view">
+            Optional Mod Download:
+        </p>
+        <ul>
+            <li>
+                <a href="https://github.com/DigglesMods/DigglesHDmod/releases/download/v@HDMOD_VERSION@/DigglesHDmod-v@HDMOD_VERSION@.zip">Download
+                    - @HDMOD_VERSION@ (by ZarfaZ)<strong>DigglesHDmod (beta)</strong></a></li>
+            <li><a href="https://github.com/DigglesMods/DigglesHDmod/releases">View On <strong>GitHub</strong></a></li>
+        </ul>
+        <p class="view">
+            <b>Attention:</b> Mods that are marked with <b>(*)</b> are changing the techtree and are <b>not compatible with savegames</b> with another techtree. After installing such a mod, please start a new game.
+        </p>
+    </header>
+    <section>
+        <h2>
+            <a id="welcome-mister-dwarf-willkommen" class="anchor" href="#welcome-mister-dwarf-willkommen"
+               aria-hidden="true"><span aria-hidden="true" class="octicon octicon-link"></span></a>Welcome mister dwarf!
+            Willkommen!</h2>
+
+        <p>This site is about the ModManager-Tool DigglesModManager for fantastic game Diggles - The Myth of Fenris.</p>
+        <p>You can find help in the <a href="https://github.com/DigglesMods/DigglesModManager/wiki">GitHub Wiki</a>.</p>
+        <p>There is another <a href="https://github.com/DigglesMods/DigglesModManager/wiki/Ideen">Wiki page</a> with several ideas
+            and improvements.</p>
+        <p>All mods listed below are included in the download.</p>
+
+        <h2>Installation</h2>
+        <ol>
+            <li>Extract the zip into the game directory (where <code>Diggles.exe</code> or <code>Wiggles.exe</code> is located).</li>
+            <li>Start <code>DigglesModManager.exe</code>, choose your mods and click "Let's Mod".</li>
+            <li>Start the game as usual.</li>
+        </ol>
+        <p><b>Requirements:</b> Windows 10 (version 1607 or newer) or Windows 11. On older Windows versions (XP, Vista, 7, 8.1),
+            use <a href="https://github.com/DigglesMods/DigglesModManager/releases/tag/v1.3.1">version 1.3.1</a> (without the newer mod versions).</p>
+        <p>No .NET runtime has to be installed. If the game is installed in <code>C:\Program Files</code>, start the mod manager as administrator.
+            More details are in the <a href="https://github.com/DigglesMods/DigglesModManager#installation-windows">README</a>.</p>
+        <p><b>Linux:</b> the mod manager also runs with Wine, Lutris or Steam/Proton, see
+            <a href="https://github.com/DigglesMods/DigglesModManager#usage-on-linux-wine-lutris-steamproton">Usage on Linux</a>.</p>
+
+        <h2>What's new in @VERSION@</h2>
+        <ul>
+            <li>Mods can declare which versions they need: of the mod manager, of required mods and of incompatible mods.</li>
+            <li>New base mod EnginePatch (by Chris1231): mods can change engine values of the game. Barrow uses it to change
+                the number of wheelbarrow slots.</li>
+            <li>RevisedPlanner (by Saibantes) is now taken from the releases of its author, this package contains v@MOD:RevisedPlanner@.</li>
+            <li>New mod versions, among others BugFix v@MOD:BugFix@ (babies work together with other mods that add events)
+                and Recycling v@MOD:Recycling@.</li>
+        </ul>
+        <p>All changes: <a href="https://github.com/DigglesMods/DigglesModManager/releases/tag/v@VERSION@">release notes of @VERSION@</a>.</p>
+
+        <h2>Currently available mods:</h2>
+        <ul>
+            <li><a href="https://github.com/DigglesMods/Barrow/wiki">Barrow</a> v@MOD:Barrow@ (*) (requires EnginePatch)</li>
+            <li><a href="https://github.com/DigglesMods/BetterStorage/wiki">BetterStorage</a> v@MOD:BetterStorage@ (*)</li>
+            <li><a href="https://github.com/DigglesMods/BugFix/wiki">BugFix</a> v@MOD:BugFix@</li>
+            <li><a href="https://github.com/DigglesMods/ChangeCampaignClan/wiki">ChangeCampaignClan</a> v@MOD:ChangeCampaignClan@</li>
+            <li><a href="https://github.com/DigglesMods/ChangeGameSettings/wiki">ChangeGameSettings</a> v@MOD:ChangeGameSettings@</li>
+            <li><a href="https://github.com/DigglesMods/CommandF9/wiki">CommandF9</a> v@MOD:CommandF9@</li>
+            <li><a href="https://github.com/DigglesMods/DroppingResources/wiki">DroppingResources</a> v@MOD:DroppingResources@</li>
+            <li><a href="https://github.com/DigglesMods/DwarfStatistics/wiki">DwarfStatistics</a> v@MOD:DwarfStatistics@</li>
+            <li><a href="https://github.com/DigglesMods/ElfPatch/releases">ElfPatch</a> v@MOD:ElfPatch@</li>
+            <li><a href="https://github.com/DigglesMods/EnginePatch/wiki">EnginePatch</a> v@MOD:EnginePatch@ (by Chris1231, base mod for other mods)</li>
+            <li><a href="https://github.com/DigglesMods/MushroomSettings/wiki">MushroomSettings</a> v@MOD:MushroomSettings@</li>
+            <li><a href="https://github.com/DigglesMods/PowerPotion/wiki">PowerPotion</a> v@MOD:PowerPotion@ (*)</li>
+            <li><a href="https://github.com/DigglesMods/ProductionStatistics/wiki">ProductionStatistics</a> v@MOD:ProductionStatistics@</li>
+            <li><a href="https://github.com/DigglesMods/RareResources/wiki">RareResources</a> v@MOD:RareResources@ (*)</li>
+            <li><a href="https://github.com/saibantes/Wiggles.RevisedPlanner.mod#readme">RevisedPlanner</a> v@MOD:RevisedPlanner@ (by Saibantes, requires BugFix)</li>
+            <li><a href="https://github.com/DigglesMods/Recycling/wiki">Recycling</a> v@MOD:Recycling@</li>
+            <li><a href="https://github.com/DigglesMods/Rimless/wiki">Rimless</a> v@MOD:Rimless@</li>
+            <li><a href="https://github.com/DigglesMods/StoneDoor/wiki">StoneDoor</a> v@MOD:StoneDoor@ (*)</li>
+            <li><a href="https://github.com/DigglesMods/SwitcherGeneratorDungeon/wiki">SwitcherGeneratorDungeon</a> v@MOD:SwitcherGeneratorDungeon@</li>
+        </ul>
+        <h2>Download other mods separately:</h2>
+        <ul>
+            <li><a href="https://github.com/DigglesMods/DigglesHDmod/releases">DigglesHDmod</a> (by ZarfaZ, requires EnginePatch)</li>
+        </ul>
+        <p>Mod your favourite game! Wiggles/Diggles - The Myth of Fenris.</p>
+    </section>
+    <footer>
+        <p>All <a href="https://github.com/DigglesMods/DigglesModManager/releases">releases</a>.</p>
+        <p>This project is maintained by <a href="https://github.com/DigglesMods">DigglesMods</a> a.k.a. <a href="https://github.com/cech12">cech12</a> and
+            <a href="https://github.com/Aehrraid">Aehrraid</a>.</p>
+        <p>
+            <small>Hosted on GitHub Pages &mdash; Theme by <a href="https://github.com/orderedlist">orderedlist</a>.
+            </small>
+        </p>
+    </footer>
+</div>
+<script src="javascripts/scale.fix.js"></script>
+
+</body>
+</html>
