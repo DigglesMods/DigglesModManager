@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 The section of a version is used as description of its GitHub release (see [DevTools/README.md](DevTools/README.md)).
 
-## [Unreleased]
+## [v1.5.0] - 2026-12-14
 ### Added
 - Version requirements in the config.json of a mod (#57):
   - `modManagerVersion`: the mod can only be activated with a matching mod manager version.
@@ -17,7 +17,8 @@ The section of a version is used as description of its GitHub release (see [DevT
 
 ### Changed
 - Hidden files and directories of the mods (like `.gitignore`) are not part of the release package anymore.
-- The release package contains BugFix v1.6.2, which fixes babies not working together with other mods that add events (the game has room for only 128 event names, see DigglesMods/BugFix#52), and Recycling v0.6, which no longer uses own events.
+- The release package contains BugFix v1.6.2, which fixes babies not working together with other mods that add events (the game has room for only 128 event names, see DigglesMods/BugFix#52), Recycling v0.6, which no longer uses own events, and Barrow v1.5, which can change the number of wheelbarrow slots (with EnginePatch).
+- RevisedPlanner is taken from the latest release of its author [saibantes](https://github.com/saibantes/Wiggles.RevisedPlanner.mod) (v0.4.0).
 
 ## [v1.4.0] - 2026-11-29
 ### Added

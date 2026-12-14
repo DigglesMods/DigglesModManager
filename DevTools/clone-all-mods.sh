@@ -29,11 +29,19 @@ if [ -d "$dir" ] ; then
 		declare -a repoBase="https://github.com/DigglesMods"
 
 		## clone every repo
-		for repo in "${repoNames[@]}"
+		for entry in "${repoNames[@]}"
 		do
+			entry="${entry//[$'\r\n']}"
+			repo="${entry%%=*}"
+			#"Name=owner/repository": mod maintained by its author in another repository
+			if [[ "$entry" == *=* ]]; then
+				url="https://github.com/${entry#*=}.git"
+			else
+				url="$repoBase/$repo.git"
+			fi
 			#skip if directory exists
 			if [ ! -d "$repo" ]; then
-				git clone $repoBase/$repo.git
+				git clone "$url" "$repo"
 			#else
 			#	echo "Directory already exists. Pulling $repoBase/$repo.git in $repo instead..."
 			#	cd $repo
