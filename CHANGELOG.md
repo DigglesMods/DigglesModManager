@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 The section of a version is used as description of its GitHub release (see [DevTools/README.md](DevTools/README.md)).
 
+## [Unreleased]
+### Changed
+- The page https://digglesmods.github.io/DigglesModManager/ is updated by the release workflow (version, download, versions of the included mods).
+
 ## [v1.5.0] - 2026-12-14
 ### Added
 - Version requirements in the config.json of a mod (#57):

@@ -1,0 +1,71 @@
+# Publishes the page https://digglesmods.github.io/DigglesModManager/ (branch gh-pages) for a release:
+# builds it from the template page/ (DevTools/build-page.sh) with the version of the release and the versions of the
+# mods listed in its release notes.
+# Called by the release workflow after a release. Started manually ("Run workflow"), it publishes the page for the
+# latest release (or the given tag) with the template of the chosen branch, e.g. to fix a typo between two releases.
+
+name: Page
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.5.0)"
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.5.0), empty for the latest release"
+        type: string
+        required: false
+
+concurrency:
+  group: page
+  cancel-in-progress: false
+
+jobs:
+  page:
+    name: Page
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Build page
+      shell: bash
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        TAG: ${{ inputs.tag }}
+      run: |
+        if [ -z "$TAG" ]; then
+          TAG=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName)
+        fi
+        mkdir -p bin
+        gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body -q .body > bin/release-notes.md
+        DevTools/build-page.sh "$TAG" bin/release-notes.md bin/page
+        echo "TAG=$TAG" >> "$GITHUB_ENV"
+
+    - name: Publish page
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        git clone --quiet --depth 1 --branch gh-pages \
+          "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" bin/gh-pages
+        find bin/gh-pages -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+        cp -r bin/page/. bin/gh-pages/
+        cd bin/gh-pages
+        git add -A
+        if git diff --cached --quiet; then
+          echo "The page is already up to date"
+          exit 0
+        fi
+        git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+          commit --quiet -m "update to $TAG"
+        git push --quiet origin gh-pages
+        echo "Published the page for $TAG"

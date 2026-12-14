@@ -82,6 +82,7 @@ release is the section of the version in `CHANGELOG.md`, followed by the list of
 2. Set the version in `Properties/AssemblyInfo.cs`: `[assembly: AssemblyVersion("1.4.0.*")]` (the `*` is replaced by
    the compiler).
 3. Update `CHANGELOG.md`: the section `## [v1.4.0] - YYYY-MM-DD` contains all changes of this version.
+   Update "What's new" in `page/index.html` (template of the page, see below).
 4. Optional: test the package with "Run workflow" of the workflow "Release" on GitHub (Actions). This only builds the
    package and uploads it as artifact, nothing is published.
 5. Commit and push the changes, then create and push the tag:
@@ -93,11 +94,25 @@ release is the section of the version in `CHANGELOG.md`, followed by the list of
    no section for the version.
 6. Add a new section for the next version to `CHANGELOG.md` when the next changes are made.
 
+After the release, the workflow `.github/workflows/page.yml` publishes the page
+https://digglesmods.github.io/DigglesModManager/ (branch `gh-pages`, do not edit it there, it is overwritten).
+
+### Page
+The page is built from the template in the directory `page` by `build-page.sh`: it fills in the version of the
+release, the versions of the included mods (from the release notes) and the latest version of DigglesHDmod.
+- A new mod in `mod-names.txt` needs an entry with the placeholder `@MOD:Name@` in `page/index.html`, otherwise the
+  release workflow fails (also when testing it in a pull request).
+- To change the page between two releases, change `page/index.html` on `master` and start the workflow "Page"
+  ("Run workflow" in Actions): it publishes the page for the latest release.
+
 ## build-release.sh
 Builds the release package `bin/release-package/DigglesModManager-<version>.zip` (used by the release workflow):
 the self-contained `DigglesModManager.exe` (`dotnet publish -p:PublishProfile=SelfContained`), the files of
 `packaged-files.txt` and the directory `Mods` with all mods of `mod-names.txt` (cloned from GitHub, without hidden
 files and directories like `.git` and `.github`). It can also be run locally with Git Bash and the .NET 10 SDK: `DevTools/build-release.sh`
+
+## build-page.sh
+Builds the page from the template `page`: `DevTools/build-page.sh v1.5.0 <included-mods.md or release notes> <output directory>`
 
 ## changelog-section.sh
 Prints the section of a version from `CHANGELOG.md`: `DevTools/changelog-section.sh v1.4.0`

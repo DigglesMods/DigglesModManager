@@ -1,6 +1,7 @@
 # Publishes a release when a tag "v*" (e.g. v1.4.0) is pushed, like the release workflow of the mods:
 # builds the release package (DevTools/build-release.sh) and uses the section of the version in CHANGELOG.md as description.
-# Started manually ("Run workflow") or for a pull request, it only builds the package and uploads it as artifact.
+# After the release, the page https://digglesmods.github.io/DigglesModManager/ is updated (workflow page.yml).
+# Started manually ("Run workflow") or for a pull request, it only builds the package (and the page) and uploads it as artifact.
 
 name: Release
 
@@ -12,8 +13,10 @@ on:
   pull_request:
     paths:
       - ".github/workflows/release.yml"
+      - ".github/workflows/page.yml"
       - "DevTools/**"
       - "CHANGELOG.md"
+      - "page/**"
 
 jobs:
   release:
@@ -65,6 +68,13 @@ jobs:
         cat bin/release-package/included-mods.md >> bin/release-package/notes.md
         cat bin/release-package/notes.md
 
+    - name: Build page
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # checks the template page/ with the mods of the package (published by the job "page" after a release)
+      run: DevTools/build-page.sh "${{ steps.version.outputs.version }}" bin/release-package/included-mods.md bin/release-package/page
+
     - name: Upload package
       uses: actions/upload-artifact@v4
       with:
@@ -72,6 +82,7 @@ jobs:
         path: |
           bin/release-package/*.zip
           bin/release-package/notes.md
+          bin/release-package/page
 
     - name: Create release
       if: startsWith(github.ref, 'refs/tags/')
@@ -83,3 +94,13 @@ jobs:
         files: bin/release-package/DigglesModManager-*.zip
         draft: false
         prerelease: false
+
+  page:
+    name: Page
+    needs: release
+    if: startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: write
+    uses: ./.github/workflows/page.yml
+    with:
+      tag: ${{ github.ref_name }}
